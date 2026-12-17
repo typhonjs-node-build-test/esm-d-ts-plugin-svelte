@@ -165,10 +165,10 @@ export class JSDocCommentParser
          propTypes: new Map(),
          relativeFilepath,
          scriptCode: void 0
-      }
+      };
 
       /**
-       * @param node - Named node to capture for prop processing.
+       * @param {unknown} node - Named node to capture for prop processing.
        *
        * @returns {boolean} Is a named declaration.
        */
@@ -236,14 +236,14 @@ export class JSDocCommentParser
             }
 
             // Add to all prop names Set.
-            result.propNames.add(propName)
+            result.propNames.add(propName);
          }
 
          // Recursively iterate over each child node
          node.forEachChild(walk);
 
          depth--;
-      }
+      };
 
       // Start iterating from the root node
       sourceFile.forEachChild(walk);
