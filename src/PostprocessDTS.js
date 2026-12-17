@@ -133,7 +133,7 @@ export class PostprocessDTS
                   isTypeOnly: true,
                   namedImports: idents,
                   moduleSpecifier: module
-               })
+               });
             }
          }
       }
@@ -195,7 +195,7 @@ export class PostprocessDTS
                // Remove event name from remaining set.
                remainingEventNames.delete(cleanPropertyName);
 
-               const eventData = comments.componentEvents.get(cleanPropertyName)
+               const eventData = comments.componentEvents.get(cleanPropertyName);
 
                if (typeof eventData.type === 'string') { propertyNode.setType(eventData.type); }
 
