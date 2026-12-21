@@ -164,7 +164,7 @@ type TJSTest = InstanceType<typeof TJSTest>;
 /**
  * A test JS function.
  *
- * @returns {Promise<boolean>}
+ * @returns {Promise<boolean>} A returned promise.
  */
 declare function jsFunction(): Promise<boolean>;
 /**

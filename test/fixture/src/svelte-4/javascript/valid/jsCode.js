@@ -1,7 +1,7 @@
 /**
  * A test JS function.
  *
- * @returns {Promise<boolean>}
+ * @returns {Promise<boolean>} A returned promise.
  */
 export function jsFunction()
 {
