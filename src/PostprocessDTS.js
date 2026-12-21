@@ -25,7 +25,7 @@ export class PostprocessDTS
    /**
     * @param {object}   data - Data.
     *
-    * @param {import('./JSDocCommentParser.js').ComponentJSDoc} comments - Any parsed comments.
+    * @param {import('./JSDocCommentParser.js').ComponentJSDoc} data.comments - Any parsed comments.
     *
     * @param {import('@typhonjs-utils/logger-color').ColorLogger} data.logger -
     *
