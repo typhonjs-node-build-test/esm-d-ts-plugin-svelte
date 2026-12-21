@@ -5,16 +5,20 @@
 [![Discord](https://img.shields.io/discord/737953117999726592?label=Discord%20-%20TyphonJS&style=plastic)](https://typhonjs.io/discord/)
 [![Twitch](https://img.shields.io/twitch/status/typhonrt?style=social)](https://www.twitch.tv/typhonrt)
 
-Provides a plugin to add Svelte 4 TypeScript declaration generation to [esm-d-ts](https://www.npmjs.com/package/@typhonjs-build-test/esm-d-ts).
+Provides a plugin to add Svelte 5 TypeScript declaration generation to [esm-d-ts](https://www.npmjs.com/package/@typhonjs-build-test/esm-d-ts).
 
 It is recommended to install `esm-d-ts` as a developer dependency in `package.json` as follows:
 ```json
 {
   "devDependencies": {
-    "@typhonjs-build-test/esm-d-ts": "^0.4.0",
-    "@typhonjs-build-test/esm-d-ts-plugin-svelte": "^0.1.0"
+    "@typhonjs-build-test/esm-d-ts": "^0.5.0",
+    "@typhonjs-build-test/esm-d-ts-plugin-svelte": "^0.2.0"
   }
 }
 ```
 
-Requires TypeScript 6.0 < 7 as a peer dependency.
+Requires TypeScript 7.1+ as a peer dependency.
+
+----
+
+For Svelte 4 and TS 5.x - 6.x, please use the `0.1.0` version.
