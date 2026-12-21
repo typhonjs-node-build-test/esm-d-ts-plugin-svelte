@@ -1,6 +1,8 @@
 import { parseImportType } from '@typhonjs-build-test/esm-d-ts/util';
-import { Node }            from 'ts-morph';
-import ts                  from 'typescript';
+
+import {
+   Node,
+   SyntaxKind }            from 'ts-morph';
 
 /**
  * Provides the postprocessing of the intermediate Svelte component declarations transforming the declaration format
@@ -67,7 +69,7 @@ export class PostprocessDTS
       }
 
       /* v8 ignore next 6 */
-      const heritageClause = classDeclaration.getHeritageClauseByKind(ts.SyntaxKind.ExtendsKeyword);
+      const heritageClause = classDeclaration.getHeritageClauseByKind(SyntaxKind.ExtendsKeyword);
       if (!heritageClause)
       {
          throw new Error(

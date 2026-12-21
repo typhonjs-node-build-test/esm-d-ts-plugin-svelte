@@ -1,7 +1,10 @@
 import { parseLeadingComments }  from '@typhonjs-build-test/esm-d-ts/util';
 import { ESTreeParsedComment }   from '@typhonjs-build-test/esm-d-ts/util';
 import { Node, Project }         from 'ts-morph';
-import ts                        from 'typescript';
+
+import {
+   ModuleKind,
+   ScriptTarget }                from 'typescript/sync';
 
 /**
  * Parses the script section of a Svelte component extracting JSDoc comments to rejoin with the generated declarations.
@@ -145,8 +148,8 @@ export class JSDocCommentParser
    {
       const project = new Project({
          compilerOptions: {
-            target: ts.ScriptTarget.ES2022,
-            module: ts.ModuleKind.ES2022,
+            target: ScriptTarget.ES2022,
+            module: ModuleKind.ES2022,
          },
          useVirtualFileSystem: true
       });
@@ -181,7 +184,7 @@ export class JSDocCommentParser
       let lastParsed = void 0;
 
       /**
-       * @param {import('ts-morph').Node<ts.Node>} node -
+       * @param {import('ts-morph').Node<import('typescript/ast').Node>} node -
        */
       const walk = (node) =>
       {

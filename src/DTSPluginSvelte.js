@@ -4,8 +4,8 @@ import { fileURLToPath }         from 'node:url';
 import { getFileList }           from '@typhonjs-utils/file-util';
 import { isObject }              from '@typhonjs-utils/object';
 import { resolve }               from 'import-meta-resolve';
-import { svelte2tsx }            from 'svelte2tsx';
-import ts                        from 'typescript';
+import { svelte2tsx }            from 'svelte2tsx/tsgo';
+import { API }                   from 'typescript/sync';
 import upath                     from 'upath';
 
 import { JSDocCommentParser }    from './JSDocCommentParser.js';
@@ -79,7 +79,7 @@ export class DTSPluginSvelte
    {
       // Move logging for the following diagnostic codes to the `debug` log level.
       /* v8 ignore next 6 */
-      if (DTSPluginSvelte.#regexSvelteFile.test(diagnostic?.file?.fileName) &&
+      if (DTSPluginSvelte.#regexSvelteFile.test(diagnostic?.fileName) &&
        (diagnostic.code === 1005 || diagnostic.code === 2451))
       {
          diagnosticLog(diagnostic, 'debug');
@@ -104,7 +104,7 @@ export class DTSPluginSvelte
     *
     * @param {import('@typhonjs-build-test/esm-d-ts').PluginEvent.Data['compile:transform']} data - Event data.
     */
-   compileTransform({ logger, memoryFiles, processedConfig })
+   async compileTransform({ logger, memoryFiles, processedConfig })
    {
       const { compileFilepaths, compilerOptions } = processedConfig;
 
@@ -145,10 +145,11 @@ export class DTSPluginSvelte
                }
             }
 
-            const tsx = svelte2tsx(code, {
+            const tsx = await svelte2tsx(code, {
                filename: filepath,
                isTsFile,
                mode: 'dts',
+               emitJsDoc: true,
                noSvelteComponentTyped: true
             });
 
@@ -163,6 +164,11 @@ export class DTSPluginSvelte
 
          compileFilepaths.push(upath.toUnix(fileURLToPath(resolve('svelte2tsx/svelte-shims-v4.d.ts',
           import.meta.url))));
+
+         // compileFilepaths.push(upath.toUnix(fileURLToPath(resolve('svelte2tsx/svelte-jsx.d.ts', import.meta.url))));
+         //
+         // compileFilepaths.push(upath.toUnix(fileURLToPath(resolve('svelte2tsx/svelte-shims.d.ts',
+         //  import.meta.url))));
       }
    }
 
@@ -183,16 +189,24 @@ export class DTSPluginSvelte
 
       if (isTsFile)
       {
-         return ts.transpileModule(code, {
-            compilerOptions: {
-               ...compilerOptions,
-               allowImportingTsExtensions: true,
-               declaration: false
-            },
-            /* v8 ignore next 1 */ // Ignore nullish coalescing branch.
-            jsDocParsingMode: ts.JSDocParsingMode?.ParseNone ?? 1, // Added in TS 5.3+
-            reportDiagnostics: false
-         }).outputText;
+         const api = new API();
+
+         try
+         {
+            return api.transpileModule(code, {
+               compilerOptions: {
+                  ...compilerOptions,
+                  allowImportingTsExtensions: true,
+                  declaration: false,
+                  emitDeclarationOnly: false
+               },
+               reportDiagnostics: false
+            }).outputText;
+         }
+         finally
+         {
+            api.close();
+         }
       }
       else
       {
@@ -279,6 +293,7 @@ export class DTSPluginSvelte
       eventbus.on('lexer:transform:.svelte', this.lexerTransform, this, options);
       eventbus.on('compile:transform', this.compileTransform, this, options);
       eventbus.on('compile:diagnostic:filter', this.compileDiagnosticFilter, this, options);
-      eventbus.on('compile:end', this.postprocessDTS, this, options);
+
+      // eventbus.on('compile:end', this.postprocessDTS, this, options);
    }
 }
