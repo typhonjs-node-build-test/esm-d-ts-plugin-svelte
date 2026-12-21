@@ -1,0 +1,65 @@
+[
+  [
+    "\u001b[35m[esm-d-ts] Loading plugins: index.js\u001b[0m"
+  ],
+  [
+    "\u001b[32m[esm-d-ts] Checking DTS bundle for: ./test/fixture/src/svelte-4/javascript/valid/index.js\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/AccessorsTrue.svelte.js (37,11)\u001b[33m: [TS] 'interface' declarations can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/AccessorsTrue.svelte.js (42,6)\u001b[33m: [TS] Type aliases can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/AccessorsTrue.svelte.js (48,9)\u001b[33m: [TS] The 'declare' modifier can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/AccessorsTrue.svelte.js (48,9)\u001b[33m: [TS] Signature declarations can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/AccessorsTrue.svelte.js (49,13)\u001b[33m: [TS] Type parameter declarations can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/AccessorsTrue.svelte.js (50,18)\u001b[33m: [TS] Type annotations can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/AccessorsTrue.svelte.js (52,24)\u001b[33m: [TS] Type aliases can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/NoScript.svelte.js (7,11)\u001b[33m: [TS] 'interface' declarations can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/NoScript.svelte.js (13,1)\u001b[33m: [TS] The 'declare' modifier can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/NoScript.svelte.js (13,1)\u001b[33m: [TS] Signature declarations can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/NoScript.svelte.js (14,5)\u001b[33m: [TS] Type parameter declarations can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/NoScript.svelte.js (15,10)\u001b[33m: [TS] Type annotations can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/NoScript.svelte.js (17,24)\u001b[33m: [TS] Type aliases can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/sub/TJSTest.svelte.js (70,11)\u001b[33m: [TS] 'interface' declarations can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/sub/TJSTest.svelte.js (76,1)\u001b[33m: [TS] The 'declare' modifier can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/sub/TJSTest.svelte.js (76,1)\u001b[33m: [TS] Signature declarations can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/sub/TJSTest.svelte.js (77,5)\u001b[33m: [TS] Type parameter declarations can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/sub/TJSTest.svelte.js (78,10)\u001b[33m: [TS] Type annotations can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-4/javascript/valid/sub/TJSTest.svelte.js (80,24)\u001b[33m: [TS] Type aliases can only be used in TypeScript files.\u001b[0m"
+  ]
+]

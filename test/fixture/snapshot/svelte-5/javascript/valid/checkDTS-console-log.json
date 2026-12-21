@@ -1,0 +1,23 @@
+[
+  [
+    "\u001b[35m[esm-d-ts] Loading plugins: index.js\u001b[0m"
+  ],
+  [
+    "\u001b[32m[esm-d-ts] Checking DTS bundle for: ./test/fixture/src/svelte-5/javascript/valid/index.js\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-5/javascript/valid/AccessorsTrue.svelte.js (59,6)\u001b[33m: [TS] Type aliases can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-5/javascript/valid/NoScript.svelte.js (9,6)\u001b[33m: [TS] Type aliases can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-5/javascript/valid/sub/TJSTest.svelte.js (38,6)\u001b[33m: [TS] Type aliases can only be used in TypeScript files.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-5/javascript/valid/AccessorsTrue.svelte.js (37,17)\u001b[33m: [TS] Cannot find name 'TypeAlias'.\u001b[0m"
+  ],
+  [
+    "test/fixture/src/svelte-5/javascript/valid/AccessorsTrue.svelte.js (44,15)\u001b[33m: [TS] Cannot find name 'TypeAlias'.\u001b[0m"
+  ]
+]

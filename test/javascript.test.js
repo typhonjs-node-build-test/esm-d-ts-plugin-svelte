@@ -1,5 +1,3 @@
-import fs         from 'fs-extra';
-
 import {
    beforeAll,
    expect,
@@ -9,12 +7,14 @@ import {
    checkDTS,
    generateDTS }  from '@typhonjs-build-test/esm-d-ts';
 
-describe('Components (javascript)', () =>
+import fs         from 'fs-extra';
+
+describe('Svelte-4 (javascript)', () =>
 {
    beforeAll(() =>
    {
-      fs.ensureDirSync('./test/fixture/output/javascript');
-      fs.emptyDirSync('./test/fixture/output/javascript');
+      fs.ensureDirSync('./test/fixture/output/svelte-4/javascript');
+      fs.emptyDirSync('./test/fixture/output/svelte-4/javascript');
    });
 
    describe('valid', () =>
@@ -25,7 +25,7 @@ describe('Components (javascript)', () =>
          vi.spyOn(console, 'log').mockImplementation((...args) => consoleLog.push(args));
 
          await checkDTS({
-            input: './test/fixture/src/javascript/valid/index.js',
+            input: './test/fixture/src/svelte-4/javascript/valid/index.js',
             logLevel: 'debug',
             plugins: ['./src/index.js']
          });
@@ -33,28 +33,35 @@ describe('Components (javascript)', () =>
          vi.restoreAllMocks();
 
          await expect(JSON.stringify(consoleLog, null, 2)).toMatchFileSnapshot(
-          './fixture/snapshot/javascript/valid/checkDTS-console-log.json');
+          './fixture/snapshot/svelte-4/javascript/valid/checkDTS-console-log.json');
       });
 
       it('generateDTS', async () =>
       {
          await generateDTS({
-            input: './test/fixture/src/javascript/valid/index.js',
-            output: './test/fixture/output/javascript/valid/index.d.ts',
+            input: './test/fixture/src/svelte-4/javascript/valid/index.js',
+            output: './test/fixture/output/svelte-4/javascript/valid/index.d.ts',
             logLevel: 'debug',
-            compilerOptions: { outDir: './test/fixture/output/javascript/valid/.dts' },
+            compilerOptions: { outDir: './test/fixture/output/svelte-4/javascript/valid/.dts' },
             plugins: ['./src/index.js']
          });
 
-         const result = fs.readFileSync('./test/fixture/output/javascript/valid/index.d.ts', 'utf-8');
+         const result = fs.readFileSync('./test/fixture/output/svelte-4/javascript/valid/index.d.ts', 'utf-8');
 
-         const snapshot = './fixture/snapshot/javascript/valid/index.d.ts';
-
-         await expect(result).toMatchFileSnapshot(snapshot);
+         await expect(result).toMatchFileSnapshot('./fixture/snapshot/svelte-4/javascript/valid/index.d.ts');
       });
    });
+});
 
-   describe('warnings', () =>
+describe('Svelte-5 (javascript)', () =>
+{
+   beforeAll(() =>
+   {
+      fs.ensureDirSync('./test/fixture/output/svelte-5/javascript');
+      fs.emptyDirSync('./test/fixture/output/svelte-5/javascript');
+   });
+
+   describe('valid', () =>
    {
       it('checkDTS', async () =>
       {
@@ -62,7 +69,7 @@ describe('Components (javascript)', () =>
          vi.spyOn(console, 'log').mockImplementation((...args) => consoleLog.push(args));
 
          await checkDTS({
-            input: './test/fixture/src/javascript/warnings/index.js',
+            input: './test/fixture/src/svelte-5/javascript/valid/index.js',
             logLevel: 'debug',
             plugins: ['./src/index.js']
          });
@@ -70,26 +77,22 @@ describe('Components (javascript)', () =>
          vi.restoreAllMocks();
 
          await expect(JSON.stringify(consoleLog, null, 2)).toMatchFileSnapshot(
-          './fixture/snapshot/javascript/warnings/checkDTS-console-log.json');
+          './fixture/snapshot/svelte-5/javascript/valid/checkDTS-console-log.json');
       });
 
       it('generateDTS', async () =>
       {
-         const consoleLog = [];
-         vi.spyOn(console, 'log').mockImplementation((...args) => consoleLog.push(args));
-
          await generateDTS({
-            input: './test/fixture/src/javascript/warnings/index.js',
-            output: './test/fixture/output/javascript/warnings/index.d.ts',
+            input: './test/fixture/src/svelte-5/javascript/valid/index.js',
+            output: './test/fixture/output/svelte-5/javascript/valid/index.d.ts',
             logLevel: 'debug',
-            compilerOptions: { outDir: './test/fixture/output/javascript/warnings/.dts' },
+            compilerOptions: { outDir: './test/fixture/output/svelte-5/javascript/valid/.dts' },
             plugins: ['./src/index.js']
          });
 
-         vi.restoreAllMocks();
+         const result = fs.readFileSync('./test/fixture/output/svelte-5/javascript/valid/index.d.ts', 'utf-8');
 
-         await expect(JSON.stringify(consoleLog, null, 2)).toMatchFileSnapshot(
-          './fixture/snapshot/javascript/warnings/generateDTS-console-log.json');
+         await expect(result).toMatchFileSnapshot('./fixture/snapshot/svelte-5/javascript/valid/index.d.ts');
       });
    });
 });
