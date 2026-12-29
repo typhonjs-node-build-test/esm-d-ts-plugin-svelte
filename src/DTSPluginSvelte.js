@@ -69,7 +69,7 @@ export class DTSPluginSvelte
    // Plugin event callbacks -----------------------------------------------------------------------------------------
 
    /**
-    * Filters raised diagnostic messages from the Typescript compiler for Svelte components. There can be some noisy
+    * Filters raised diagnostic messages from the TypeScript compiler for Svelte components. There can be some noisy
     * warnings from `svelte2tsx` output depending on the complexity of the component. These diagnostic messages are
     * moved to the `debug` log level.
     *
