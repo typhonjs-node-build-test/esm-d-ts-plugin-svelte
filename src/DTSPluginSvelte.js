@@ -46,6 +46,13 @@ export class DTSPluginSvelte
    static #regexSvelteFile = /\.svelte\.(js|ts)$/;
 
    /**
+    * Detects intermediate DTS Svelte Javascript filename extension.
+    *
+    * @type {RegExp}
+    */
+   static #regexSvelteFileJS = /\.svelte\.(js)$/;
+
+   /**
     * Matches spurious `@typedef` statements output from `svelte2tsx` for removal.
     *
     * @type {RegExp}
@@ -77,14 +84,20 @@ export class DTSPluginSvelte
     */
    compileDiagnosticFilter({ diagnostic, diagnosticLog, message })
    {
+      const isSvelteFile = DTSPluginSvelte.#regexSvelteFile.test(diagnostic?.fileName);
+      const isSvelteFileJS = DTSPluginSvelte.#regexSvelteFileJS.test(diagnostic?.fileName);
+
       // Move logging for the following diagnostic codes to the `debug` log level.
-      /* v8 ignore next 6 */
-      if (DTSPluginSvelte.#regexSvelteFile.test(diagnostic?.fileName) &&
-       (diagnostic.code === 1005 || diagnostic.code === 2451))
+      /* v8 ignore next 5 */
+      if (isSvelteFile && (diagnostic.code === 1005 || diagnostic.code === 2451))
       {
          diagnosticLog(diagnostic, 'debug');
          return true;
       }
+
+      // Svelte 5 / svelte2tsx inserts raw type aliases in code / declarations (8008)
+      /* v8 ignore next 1 */
+      if (isSvelteFileJS && (diagnostic.code === 8008)) { return true; }
 
       // Ignore the following codes / message strings.
 
